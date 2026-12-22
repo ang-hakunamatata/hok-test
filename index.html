@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1020" />
+  <meta name="description" content="10道灵魂抉择，测出王者荣耀140位全英雄中真正契合你的本命英雄、专属峡谷称号与五路倾向分析。" />
+  <meta name="referrer" content="no-referrer" />
+  <title>王者荣耀 · 本命英雄测试</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="ambient-halo" id="ambientHalo" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ==================== SCREEN 1: HOME ==================== -->
+    <section class="screen active" id="screen-home" aria-label="首页">
+      <div class="home-wrap">
+        <div class="home-eyebrow">✦ 王者峡谷 · 命格占卜 ✦</div>
+        <h1 class="home-title">本命英雄测试</h1>
+        <p class="home-subtitle">10 道灵魂抉择 · 解锁你的宿命英魂与峡谷称号</p>
+
+        <!-- Decorative tarot fan showcase -->
+        <div class="hero-showcase" aria-hidden="true">
+          <div class="tarot-card tarot-left">
+            <img src="https://game.gtimg.cn/images/yxzj/img201606/skin/hero-info/131/131-bigskin-1.jpg" alt="李白" loading="eager" referrerpolicy="no-referrer" />
+            <div class="tarot-label">
+              <div class="tarot-name">李白</div>
+              <div class="tarot-sub">青莲剑仙</div>
+            </div>
+          </div>
+          <div class="tarot-card tarot-center">
+            <img src="https://game.gtimg.cn/images/yxzj/img201606/skin/hero-info/121/121-bigskin-1.jpg" alt="芈月" loading="eager" referrerpolicy="no-referrer" />
+            <div class="tarot-label">
+              <div class="tarot-name">芈月</div>
+              <div class="tarot-sub">猎手机会型 · 90%</div>
+            </div>
+          </div>
+          <div class="tarot-card tarot-right">
+            <img src="https://game.gtimg.cn/images/yxzj/img201606/skin/hero-info/191/191-bigskin-1.jpg" alt="大乔" loading="eager" referrerpolicy="no-referrer" />
+            <div class="tarot-label">
+              <div class="tarot-name">大乔</div>
+              <div class="tarot-sub">潮汐引航型</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-pills">
+          <div class="feature-pill">
+            <span class="fp-icon">👑</span>
+            <span><strong>140</strong> 位全英雄库</span>
+          </div>
+          <div class="feature-pill">
+            <span class="fp-icon">🧭</span>
+            <span><strong>5 大</strong> 分路深度解析</span>
+          </div>
+          <div class="feature-pill">
+            <span class="fp-icon">⚔️</span>
+            <span>专属<strong>峡谷称号</strong></span>
+          </div>
+          <div class="feature-pill">
+            <span class="fp-icon">📸</span>
+            <span>一键生成<strong>分享长图</strong></span>
+          </div>
+        </div>
+
+        <div class="scope-toggle" role="group" aria-label="英雄库范围">
+          <button type="button" class="scope-opt active" data-scope="core">主流峡谷英雄 (134)</button>
+          <button type="button" class="scope-opt" data-scope="all">含全球联动 (140)</button>
+        </div>
+
+        <button type="button" class="btn-primary" id="btnStart">开启命格占卜</button>
+
+        <p class="home-meta">
+          融合英雄背景故事 × 八维性格匹配 × 六维雷达与五路解析<br />
+          约 1 分钟完成 · 结果支持保存小红书晒图海报
+        </p>
+
+        <footer class="home-footer">
+          非官方同人测试 · 英雄形象与背景参考公开资料 · 仅供娱乐分享
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: QUIZ ==================== -->
+    <section class="screen" id="screen-quiz" aria-label="测试题">
+      <header class="topbar">
+        <button type="button" class="topbar-btn" id="btnQuizHome">‹ 首页</button>
+        <div class="topbar-title">⚔️ 命格抉择</div>
+        <button type="button" class="topbar-btn" id="btnPrevTop">上一题</button>
+      </header>
+
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-meta">
+          <span class="q-counter">第 <strong id="qNum">1</strong> / 10 题</span>
+          <span id="qPct">10%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="quiz-body">
+        <div class="q-card" id="questionCard">
+          <!-- Dynamically rendered -->
+        </div>
+
+        <div class="quiz-nav">
+          <button type="button" class="topbar-btn" id="btnPrevBottom">‹ 返回上一题</button>
+          <div class="step-dots" id="stepDots" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2.5: LOADING ==================== -->
+    <section class="screen loading-screen" id="screen-loading" aria-label="命格推演中">
+      <div class="rune-ring-wrap">
+        <div class="rune-ring"></div>
+        <div class="rune-ring-inner"></div>
+        <div class="rune-core">⚔️</div>
+      </div>
+      <h2 class="loading-title">命格推演中</h2>
+      <p class="loading-sub" id="loadingText">正在解析你的战斗直觉…</p>
+    </section>
+
+    <!-- ==================== SCREEN 3: RESULT ==================== -->
+    <section class="screen" id="screen-result" aria-label="命格揭晓">
+      <header class="topbar">
+        <button type="button" class="topbar-btn" id="btnResultHome">‹ 首页</button>
+        <div class="topbar-title">⚔️ 命格揭晓</div>
+        <button type="button" class="topbar-btn" id="btnRetake">↻ 重测</button>
+      </header>
+
+      <main class="result-body" id="resultBody">
+        <!-- Dynamically rendered result cards -->
+      </main>
+
+      <div class="action-bar">
+        <button type="button" class="btn-action btn-action-gold" id="btnSavePoster">保存分享长图</button>
+        <button type="button" class="btn-action btn-action-ghost" id="btnCopyText">复制小红书文案</button>
+        <button type="button" class="btn-action btn-action-icon" id="btnRetakeBottom" aria-label="重测">↻</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal (Poster preview / Runner-up hero preview) -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-head">
+        <span class="modal-title" id="modalTitle">分享海报</span>
+        <button type="button" class="modal-close" id="modalClose" aria-label="关闭">×</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="./heroes-a.js"></script>
+  <script src="./heroes-b.js"></script>
+  <script src="./heroes.js"></script>
+  <script src="./quiz.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
